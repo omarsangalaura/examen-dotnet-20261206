@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ApiDot.Tests/ApiDot.Tests.csproj" />
+  <Project Path="ApiDot/ApiDot.csproj" />
+</Solution>
