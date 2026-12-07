@@ -83,11 +83,3 @@ jobs:
           ignore-unfixed: true
           severity: 'HIGH,CRITICAL'
           exit-code: '1'
-      # Publicación de la API
-      - name: Publicando la API
-        run: dotnet publish ApiDot/ApiDot.csproj -c Release -o ./publish
-      - name: Preparar comprimido de la API para asset
-        run: |
-          cd publish
-          zip -r ../api-dot-release-${{ github.ref_name }}.zip .
-          cd ..
