@@ -15,15 +15,6 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      # Trivy para escaneo previo de vulnerabilidades en file system
-      - name: Escaneo de file system con Trivy
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          scan-type: fs
-          scan-ref: '.'
-          ignore-unfixed: true
-          severity: 'HIGH,CRITICAL'
-          exit-code: '1'
       # Preparación de dependencias
       - name: Preparando dependencias
         run: dotnet restore
@@ -47,3 +38,13 @@ jobs:
         run: nohup dotnet run --project ApiDot/ApiDot.csproj > /dev/null 2>&1 &
       - name: Esperar que la API esté disponible
         run: sleep 20
+      # Trivy para escaneo de vulnerabilidades en file system
+      - name: Escaneo de file system con Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: '.'
+          ignore-unfixed: true
+          severity: 'HIGH,CRITICAL'
+          exit-code: '1'
+      
