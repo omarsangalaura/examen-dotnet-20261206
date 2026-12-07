@@ -34,6 +34,6 @@ jobs:
         env:
           USERNAME: ${{ secrets.USERNAME }}
           PASSWORD: ${{ secrets.PASSWORD }}
-        run: dotnet run --project ApiDot/ApiDot.csproj
+        run: nohup dotnet run --project ApiDot/ApiDot.csproj > /dev/null 2>&1 &
       - name: Esperar que la API esté disponible
         run: sleep 20
