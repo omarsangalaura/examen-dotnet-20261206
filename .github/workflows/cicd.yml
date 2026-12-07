@@ -57,7 +57,12 @@ jobs:
       - name: Validando las políticas
         run: |
           conftest verify --policy policy
-      - name: Salida del parser sobre Dockerfile
+      - name: Ver salida del parser sobre Dockerfile
         run: |
+          echo "============== Parser Dockerfile =============="
           conftest parse --parser dockerfile Dockerfile
+      - name: Verificando politicas de seguridad sobre Dockerfile
+        run: |
+          echo "============== Verificando politicas de seguridad sobre Dockerfile =============="
+          conftest test --policy policy --parser dockerfile Dockerfile --output json
       

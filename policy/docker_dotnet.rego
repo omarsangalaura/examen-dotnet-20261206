@@ -35,8 +35,9 @@ deny contains msg if {
 puerto_valido(p) if { p == "8080" }
 
 # Regla para denegar recursos .NET diferentes de la versión 10
-#deny contains msg if {
-#    some instruction in instructions
-#    lower(instruction.Cmd) == "from"
-#    contains(lower(instruction.Value[0]), sprintf("jdk-%v", [version]))
-#}
+deny contains msg if {
+    some instruction in instructions
+    lower(instruction.Cmd) == "from"
+    not contains(lower(instruction.Value[0]), sprintf(":10", [version]))
+    msg := sprintf("No se permite usar recursos diferentes de la versión 10: %v", [lower(instruction.Value[0])])
+}
