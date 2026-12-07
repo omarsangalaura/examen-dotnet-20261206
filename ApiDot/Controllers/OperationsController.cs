@@ -8,20 +8,24 @@ namespace ApiDot.Controllers
     public class OperationsController : ControllerBase
     {
         private readonly IConfiguration _configuration;
+        private readonly ILogger<OperationsController> _logger;
 
         private DateTime _logInDateTime;
         private readonly bool _validState;
 
-        public OperationsController(IConfiguration configuration)
+        public OperationsController(IConfiguration configuration, ILogger<OperationsController> logger)
         {
             // Inicialización del controlador
             _configuration = configuration;
+            _logger = logger;
             _validState = !string.IsNullOrEmpty(configuration["UserName"]) && !string.IsNullOrEmpty(configuration["Password"]);
         }
 
         [HttpPost("session")]
         public IActionResult StartNewSession([FromBody] UserCredentialDto userCredentials)
         {
+            // Inclusión log para advertir inicio de sesión
+            _logger.LogWarning("POST: Intento de inicio de sesión");
             // Verficiar estado del sistema
             if (!_validState)
                 return Problem("El sistema no está configurado correctamente.");
@@ -47,6 +51,8 @@ namespace ApiDot.Controllers
             // Verificar estado del sistema
             if (!_validState)
                 return Problem("El sistema no está configurado correctamente.");
+            // Inclusión log para advertir obtención de sesión
+            _logger.LogWarning("GET: Intento de obtención de sesión {logInDateTime}", _logInDateTime);
             // Retornar la fecha y hora de inicio de sesión
             return Ok(_logInDateTime);
         }
@@ -57,6 +63,8 @@ namespace ApiDot.Controllers
             // Verificar estado del sistema
             if (!_validState)
                 return Problem("El sistema no está configurado correctamente.");
+            // Inclusión log para advertir finalización de sesión
+            _logger.LogWarning("DELETE: Intento de finalización de sesión {logInDateTime}", _logInDateTime);
             // Finalizar la sesión
             _logInDateTime = default;
             return Ok(_logInDateTime);

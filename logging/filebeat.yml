@@ -1,0 +1,9 @@
+filebeat.inputs:
+  - type: log
+    id: api-dot-logs
+    enabled: true
+    paths:
+      - /var/log/api-dot/*.log
+
+output.logstash:
+  hosts: ["logstash:5044"]
