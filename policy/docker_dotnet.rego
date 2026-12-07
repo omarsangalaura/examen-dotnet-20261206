@@ -38,6 +38,6 @@ puerto_valido(p) if { p == "8080" }
 deny contains msg if {
     some instruction in instructions
     lower(instruction.Cmd) == "from"
-    not contains(lower(instruction.Value[0]), sprintf(":10", [version]))
+    not contains(lower(instruction.Value[0]), ":10")
     msg := sprintf("No se permite usar recursos diferentes de la versión 10: %v", [lower(instruction.Value[0])])
 }
