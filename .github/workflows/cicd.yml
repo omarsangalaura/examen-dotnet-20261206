@@ -2,6 +2,7 @@ name: CI/CD - Pipeline completo
 on:
   push:
     branches: [ "main" ]
+    tags: [ "v*" ]
   pull_request:
     branches: [ "main" ]
 # Permisos explicitos para la ejecución de DevSecOps
@@ -83,3 +84,28 @@ jobs:
           ignore-unfixed: true
           severity: 'HIGH,CRITICAL'
           exit-code: '1'
+      # Publicación de la API
+      - name: Publicando la API
+        run: dotnet publish ApiDot/ApiDot.csproj -c Release -o ./publish
+      - name: Preparar comprimido de la API para asset
+        run: |
+          cd publish
+          zip -r ../api-dot-release-${{ github.ref_name }}.zip .
+          cd ..
+      - name: Publicando Release en GitHub
+        if: startsWith( github.ref, 'refs/tags/v' )
+        uses: softprops/action-gh-release@v3.0.0
+        with:
+          name: "Release ${{ github.ref_name }}"
+          body: |
+            ## Detalles de la versión:
+            - Api basada en controladores sin persistencia para los datos
+            - Ofrece endpoints para trabajar sobre una sesión: Iniciarla (POST), Recuperarla (GET) y Finalizarla (DELETE)
+            - Incluye métricas de Prometheus y logs de advertencia para cada endpoint
+            - Para más detalles del monitoreo y la observabilidad revise el archivo README.md
+          draft: false
+          prerelease: false
+          generate_release_notes: true
+          files: api-dot-release-${{ github.ref_name }}.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
