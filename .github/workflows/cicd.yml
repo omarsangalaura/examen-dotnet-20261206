@@ -15,9 +15,25 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+      # Escaneo de dependencias previo a preparación
+      - name: Instalando Snyk CLI
+        run: npm install -g snyk
+      - name: Escaneo de dependencias con Snyk
+        env: 
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: snyk test --all-projects --severity-threshold=high
+      # Preparación de dependencias, compilación y pruebas
       - name: Preparando dependencias
         run: dotnet restore
       - name: Compilando la solución
         run: dotnet build -c Release --no-restore
       - name: Ejecutando pruebas
         run: dotnet test -c Release --no-build --verbosity normal
+      # Probando inicialización de ejecutable de la API
+      - name: Iniciando la API
+        env:
+          USERNAME: ${{ secrets.USERNAME }}
+          PASSWORD: ${{ secrets.PASSWORD }}
+        run: dotnet run --project ApiDot/ApiDot.csproj
+      - name: Esperar que la API esté disponible
+        run: sleep 20
