@@ -15,16 +15,26 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+      # Trivy para escaneo previo de vulnerabilidades en file system
+      - name: Escaneo de file system con Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: '.'
+          ignore-unfixed: true
+          severity: 'HIGH,CRITICAL'
+          exit-code: '1'
       # Preparación de dependencias
       - name: Preparando dependencias
         run: dotnet restore
-      # Escaneo de dependencias
+      # Snyk para escaneo de dependencias preparadas
       - name: Instalando Snyk CLI
         run: npm install -g snyk
       - name: Escaneo de dependencias con Snyk
         env: 
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         run: snyk test --all-projects --severity-threshold=high
+      # Compilación y pruebas
       - name: Compilando la solución
         run: dotnet build -c Release --no-restore
       - name: Ejecutando pruebas
