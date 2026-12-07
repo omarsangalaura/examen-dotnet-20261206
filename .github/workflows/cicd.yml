@@ -2,8 +2,6 @@ name: CI/CD - Pipeline completo
 on:
   push:
     branches: [ "main" ]
-    tags: 
-      - 'v*'
   pull_request:
     branches: [ "main" ]
 # Permisos explicitos para la ejecución de DevSecOps
