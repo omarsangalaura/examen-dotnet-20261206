@@ -44,8 +44,30 @@ public sealed class OperationControllerTest
             UserName = _credentials["USERNAME"],
             Password = _credentials["PASSWORD"]
         };
-        // Ejecutar llamada a endpoint
+        // Ejecutar llamada a endpoint de inicio de sesión
         var response = await _client.PostAsJsonAsync("/api/operations/session", userCredentials);
+        // Verificar
+        response.EnsureSuccessStatusCode();
+        var result = await response.Content.ReadFromJsonAsync<DateTime>();
+        Assert.IsInstanceOfType<DateTime>(result);
+    }
+
+    [TestMethod]
+    public async Task GetSession_Valid()
+    {
+        // Ejecutar llamada a endpoint para obtener datos de la sesión
+        var response = await _client.GetAsync("/api/operations/session");
+        // Verificar
+        response.EnsureSuccessStatusCode();
+        var result = await response.Content.ReadFromJsonAsync<DateTime>();
+        Assert.IsInstanceOfType<DateTime>(result);
+    }
+
+    [TestMethod]
+    public async Task EndSession_Valid()
+    {
+        // Ejecutar llamada a endpoint para finalizar la sesión
+        var response = await _client.DeleteAsync("/api/operations/session");
         // Verificar
         response.EnsureSuccessStatusCode();
         var result = await response.Content.ReadFromJsonAsync<DateTime>();

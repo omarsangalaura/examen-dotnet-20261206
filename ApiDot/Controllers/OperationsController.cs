@@ -40,5 +40,26 @@ namespace ApiDot.Controllers
             else
                 return Unauthorized("Credenciales incorrectas.");
         }
+
+        [HttpGet("session")]
+        public IActionResult GetSession()
+        {
+            // Verificar estado del sistema
+            if (!_validState)
+                return Problem("El sistema no está configurado correctamente.");
+            // Retornar la fecha y hora de inicio de sesión
+            return Ok(_logInDateTime);
+        }
+
+        [HttpDelete("session")]
+        public IActionResult EndSession()
+        {
+            // Verificar estado del sistema
+            if (!_validState)
+                return Problem("El sistema no está configurado correctamente.");
+            // Finalizar la sesión
+            _logInDateTime = default;
+            return Ok(_logInDateTime);
+        }
     }
 }
