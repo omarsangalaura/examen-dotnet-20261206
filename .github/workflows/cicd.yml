@@ -47,4 +47,17 @@ jobs:
           ignore-unfixed: true
           severity: 'HIGH,CRITICAL'
           exit-code: '1'
+      # Verificación políticas de seguridad en contenedores
+      - name: Instalar ConfTest
+        run: |
+          curl -L https://github.com/open-policy-agent/conftest/releases/download/v0.71.1/conftest_0.71.1_Linux_x86_64.tar.gz \
+          | tar zx
+          sudo mv conftest /usr/local/bin
+          conftest --version
+      - name: Validando las políticas
+        run: |
+          conftest verify --policy policy
+      - name: Salida del parser sobre Dockerfile
+        run: |
+          conftest parse --parser dockerfile Dockerfile
       
