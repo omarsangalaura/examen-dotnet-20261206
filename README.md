@@ -111,9 +111,12 @@ Los escaneos para encontrar vulnerabilidades se realizaron en los siguientes ste
     exit-code: '1'
 ```
 ### Trabajo sobre contenedores
-Esta etapa del workflow contempló las siguientes etapas:
-* Verificación de políticas de seguridad de la carpeta **policy**
-* Verificación de la imagen del contenedor Docker de la API
+Esta etapa del workflow comenzó con la verificación de las políticas de seguridad de la **policy**, las cuales permiten analizar distantas partes de la estructura del archivo Dockerfile:
+* Reglas comunes de estructura dentro de *docker_buenas_practicas.rego*
+* Reglas especificas para el trabajo con .NET dentro de *docker_dotnet*
+Posteriormente la verificación de las imagenes de Docker contempló las siguientes etapas:
+* Construcción de la imagen con el Dockerfile que superó las verificaciones
+* Verificación de la imagen del contenedor con trivy
 ## Trabajo para producción
 Finalmente, al concluir todas las verificaciones se comienza con la publicación de la API y la preparación de los archivos para el release.
 
